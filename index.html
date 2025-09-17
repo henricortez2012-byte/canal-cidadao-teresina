@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canal da Cidadania Teresinense - Wilson da Educação</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Interno -->
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; }
+        :root {
+            --dark-blue: #0A2240; --medium-blue: #1A3A63; --gray-text: #4A5568;
+            --light-gray-bg: #F7FAFC; --hope-green: #2F855A;
+        }
+        .btn-primary { background-color: var(--hope-green); color: white; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #276749; }
+        header { background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .form-input, .form-textarea { border: 1px solid #CBD5E0; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+        .form-input:focus, .form-textarea:focus { border-color: var(--medium-blue); box-shadow: 0 0 0 2px rgba(26, 58, 99, 0.2); outline: none; }
+        /* Estilos para as mensagens de status do formulário */
+        .status-message {
+            display: none; /* Inicia oculto */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .status-success { background-color: #E6FFFA; border: 1px solid #38B2AC; color: #2C7A7B; }
+        .status-error { background-color: #FFF5F5; border: 1px solid #FC8181; color: #C53030; }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- CABEÇALHO -->
+    <header class="sticky top-0 z-50 shadow-md w-full">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <h1 class="text-xl font-bold text-[var(--dark-blue)]">Wilson da Educação</h1>
+                <p class="text-sm text-[var(--gray-text)] hidden sm:block">Fiscalizando e Cuidando de Teresina</p>
+            </div>
+            <nav>
+                <ul class="flex space-x-4 md:space-x-8 text-sm md:text-base">
+                    <li><a href="#inicio" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)] font-medium">Início</a></li>
+                    <li><a href="#denuncia" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)] font-medium">Faça sua Denúncia</a></li>
+                    <li><a href="#sobre" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)] font-medium">Sobre o Projeto</a></li>
+                    <li><a href="#contato" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)] font-medium">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SEÇÃO PRINCIPAL (HERO) -->
+        <section id="inicio" class="bg-[var(--light-gray-bg)] py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-[var(--dark-blue)] mb-4">Canal da Cidadania Teresinense</h1>
+                <h2 class="text-lg md:text-xl text-[var(--gray-text)] max-w-3xl mx-auto mb-8">Um espaço seguro e anônimo para você reportar problemas e ajudar a construir uma cidade melhor para todos.</h2>
+                <a href="#denuncia" class="btn-primary inline-block px-10 py-4 rounded-lg font-bold text-lg shadow-lg transform hover:scale-105">
+                    Faça sua Denúncia Agora
+                </a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO "FAÇA SUA DENÚNCIA" (FORMULÁRIO) -->
+        <section id="denuncia" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center text-[var(--dark-blue)] mb-4">Sua Voz Faz a Diferença</h2>
+                    <p class="text-center text-[var(--gray-text)] mb-10">Utilize o formulário abaixo para enviar sua denúncia de forma segura. Sua identidade será mantida em sigilo.</p>
+                    
+                    <!-- 
+                        CÓDIGO INTEGRADO! 
+                        O formulário agora aponta para o seu endpoint do Formspree.
+                    -->
+                    <form id="denuncia-form" action="https://formspree.io/f/mvgbjdvb" method="POST" enctype="multipart/form-data" class="space-y-6 bg-white p-8 rounded-lg shadow-lg border border-gray-200">
+                        <div>
+                            <label for="assunto" class="block text-sm font-medium text-gray-700 mb-1">Assunto</label>
+                            <input type="text" id="assunto" name="assunto" placeholder="Ex: Buraco na rua, Falta de iluminação..." required class="form-input w-full px-4 py-2 rounded-md">
+                        </div>
+                        <div>
+                            <label for="localizacao" class="block text-sm font-medium text-gray-700 mb-1">Bairro/Localização Exata</label>
+                            <input type="text" id="localizacao" name="localizacao" placeholder="Informe o bairro, rua e número de referência" required class="form-input w-full px-4 py-2 rounded-md">
+                        </div>
+                        <div>
+                            <label for="descricao" class="block text-sm font-medium text-gray-700 mb-1">Descrição Detalhada</label>
+                            <textarea id="descricao" name="descricao" rows="6" placeholder="Descreva a situação com o máximo de detalhes..." required class="form-textarea w-full px-4 py-2 rounded-md"></textarea>
+                        </div>
+                        
+                        <div class="space-y-2 border-t border-gray-200 pt-6">
+                            <button type="button" id="generate-letter-btn" class="flex items-center justify-center w-full px-4 py-3 rounded-lg font-semibold text-sm bg-blue-100 text-[var(--medium-blue)] hover:bg-blue-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 01-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 013.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 013.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 01-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.528L16.25 21.75l-.648-1.222a4.5 4.5 0 00-5.656-5.656l-1.222-.648.648-1.222a4.5 4.5 0 005.656-5.656l1.222-.648 1.222.648a4.5 4.5 0 005.656 5.656l.648 1.222-.648 1.222a4.5 4.5 0 00-5.656 5.656z" /></svg>
+                                ✨ Gerar Ofício para a Prefeitura
+                            </button>
+                            <div id="gemini-loader" class="hidden items-center justify-center py-4"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--dark-blue)]"></div><p class="ml-3 text-gray-600">Aguarde, a IA está redigindo o ofício...</p></div>
+                            <div id="gemini-output-container" class="hidden space-y-2">
+                                <label for="gemini-output" class="block text-sm font-medium text-gray-700">Sugestão de Ofício Gerado por IA:</label>
+                                <div class="relative"><textarea id="gemini-output" rows="8" class="form-textarea w-full px-4 py-2 rounded-md bg-gray-50" readonly></textarea><button type="button" id="copy-btn" title="Copiar Texto" class="absolute top-2 right-2 p-1.5 bg-gray-200 text-gray-600 hover:bg-gray-300 rounded-md"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-6">
+                            <label for="anexos" class="block text-sm font-medium text-gray-700 mb-1">Anexar Arquivos (Opcional)</label>
+                            <input type="file" id="anexos" name="upload" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-gray-100 file:text-[var(--medium-blue)] hover:file:bg-gray-200">
+                            <p class="mt-1 text-xs text-gray-500">Envie fotos ou vídeos para fortalecer sua denúncia.</p>
+                        </div>
+                        <div class="border-t border-gray-200 pt-6">
+                            <h3 class="text-lg font-medium text-gray-900">Informações de Contato (Opcional)</h3>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div><label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome</label><input type="text" id="nome" name="nome" class="form-input w-full px-4 py-2 rounded-md"></div>
+                                <div><label for="contato-info" class="block text-sm font-medium text-gray-700 mb-1">E-mail ou Telefone</label><input type="text" id="contato-info" name="contato-info" class="form-input w-full px-4 py-2 rounded-md"></div>
+                            </div>
+                            <p class="mt-3 text-xs text-gray-500">Suas informações de contato são opcionais. Garantimos total confidencialidade.</p>
+                        </div>
+                        
+                        <div>
+                            <button type="submit" id="submit-btn" class="btn-primary w-full px-6 py-3 rounded-lg font-bold text-lg shadow-md transform hover:scale-105 flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed">
+                                <span id="submit-btn-text">Enviar Denúncia</span>
+                                <svg id="submit-loader" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                            </button>
+                        </div>
+                        <!-- Mensagens de status para o usuário -->
+                        <div id="form-status" class="status-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTRAS SEÇÕES (SOBRE, CONTATO) -->
+        <section id="sobre" class="bg-[var(--light-gray-bg)] py-20">
+            <div class="container mx-auto px-6"><div class="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto"><div class="md:w-1/3 flex-shrink-0"><img src="https://placehold.co/400x400/0A2240/FFFFFF?text=Wilson" alt="Foto de Wilson da Educação" class="rounded-full shadow-2xl mx-auto w-64 h-64 md:w-full md:h-auto object-cover"></div><div class="md:w-2/3 text-center md:text-left"><h2 class="text-3xl font-bold text-[var(--dark-blue)] mb-4">Nosso Compromisso com a Educação e com Teresina</h2><p class="text-[var(--gray-text)] leading-relaxed">Com uma trajetória dedicada à educação, Wilson compreende que o cuidado com a cidade é uma extensão da sala de aula. A cidadania se aprende e se pratica. Este site é uma ferramenta de participação popular, criada para dar voz aos teresinenses e garantir que cada problema, especialmente os que afetam nossas escolas e o futuro de nossos jovens, seja ouvido e tratado com a seriedade que merece. Acreditamos que, juntos, fiscalizando e colaborando, podemos construir uma Teresina mais justa, segura e desenvolvida para todos.</p></div></div></div>
+        </section>
+        <section id="contato" class="py-20">
+            <div class="container mx-auto px-6 text-center"><h2 class="text-3xl font-bold text-[var(--dark-blue)] mb-4">Entre em Contato</h2><p class="text-[var(--gray-text)] mb-8">Fale com nossa equipe através dos canais abaixo.</p><div class="flex justify-center items-center space-x-6"><a href="mailto:contato@wilsoneducacao.com" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)]"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg><span class="sr-only">Email</span></a><a href="#" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)]"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM9.555 14.509a.75.75 0 01-1.11 0l-1.5-2.5a.75.75 0 111.11-.668l.945 1.575 2.823-3.764a.75.75 0 111.11.832l-3.388 4.515z" clip-rule="evenodd"></path></svg><span class="sr-only">Rede Social 1</span></a><a href="#" class="text-[var(--medium-blue)] hover:text-[var(--dark-blue)]"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM9.555 14.509a.75.75 0 01-1.11 0l-1.5-2.5a.75.75 0 111.11-.668l.945 1.575 2.823-3.764a.75.75 0 111.11.832l-3.388 4.515z" clip-rule="evenodd"></path></svg><span class="sr-only">Rede Social 2</span></a></div></div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-[var(--dark-blue)] text-white py-8">
+        <div class="container mx-auto px-6 text-center text-sm"><p>© 2025 Wilson da Educação - Todos os direitos reservados.</p><p class="mt-2 text-gray-300">Desenvolvido como uma ferramenta de cidadania para Teresina.</p></div>
+    </footer>
+
+    <script>
+        // --- SCRIPT PARA A FUNCIONALIDADE DO FORMULÁRIO (FORMSPREE) ---
+        const form = document.getElementById('denuncia-form');
+        const statusDiv = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const submitLoader = document.getElementById('submit-loader');
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Exibir loader e desabilitar botão
+            submitBtnText.textContent = "Enviando...";
+            submitLoader.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            const data = new FormData(event.target);
+            fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    // Exibir mensagem de sucesso
+                    statusDiv.innerHTML = "Obrigado! Sua denúncia foi enviada com sucesso.";
+                    statusDiv.className = 'status-message status-success';
+                    statusDiv.style.display = 'block';
+                    form.reset(); // Limpa o formulário
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            statusDiv.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                        } else {
+                            statusDiv.innerHTML = "Oops! Ocorreu um problema ao enviar sua denúncia.";
+                        }
+                        statusDiv.className = 'status-message status-error';
+                        statusDiv.style.display = 'block';
+                    })
+                }
+            }).catch(error => {
+                statusDiv.innerHTML = "Oops! Ocorreu um problema ao enviar sua denúncia.";
+                statusDiv.className = 'status-message status-error';
+                statusDiv.style.display = 'block';
+            }).finally(() => {
+                // Esconder loader e reabilitar botão
+                submitBtnText.textContent = "Enviar Denúncia";
+                submitLoader.classList.add('hidden');
+                submitBtn.disabled = false;
+            });
+        }
+        form.addEventListener("submit", handleSubmit);
+
+        // --- SCRIPT PARA A FUNCIONALIDADE DA API GEMINI ---
+        const generateBtn = document.getElementById('generate-letter-btn');
+        const geminiLoader = document.getElementById('gemini-loader');
+        const geminiOutputContainer = document.getElementById('gemini-output-container');
+        const geminiOutput = document.getElementById('gemini-output');
+        const copyBtn = document.getElementById('copy-btn');
+    
+        const assuntoInput = document.getElementById('assunto');
+        const localizacaoInput = document.getElementById('localizacao');
+        const descricaoInput = document.getElementById('descricao');
+    
+        const showMessage = (message, isError = false) => {
+            const messageBox = document.createElement('div');
+            messageBox.textContent = message;
+            const bgColor = isError ? 'bg-red-500' : 'bg-green-500';
+            messageBox.className = `fixed top-5 right-5 p-4 rounded-lg shadow-lg text-white ${bgColor} z-50`;
+            document.body.appendChild(messageBox);
+            setTimeout(() => {
+                messageBox.style.transition = 'opacity 0.5s ease';
+                messageBox.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(messageBox), 500);
+            }, 3000);
+        };
+    
+        copyBtn.addEventListener('click', () => {
+            const textarea = document.createElement('textarea');
+            textarea.value = geminiOutput.value;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showMessage('Texto copiado com sucesso!');
+            } catch (err) {
+                showMessage('Falha ao copiar o texto.', true);
+                console.error('Falha ao copiar: ', err);
+            }
+            document.body.removeChild(textarea);
+        });
+        
+        generateBtn.addEventListener('click', async () => {
+            const assunto = assuntoInput.value.trim();
+            const localizacao = localizacaoInput.value.trim();
+            const descricao = descricaoInput.value.trim();
+    
+            if (!assunto || !localizacao || !descricao) {
+                showMessage('Por favor, preencha os campos "Assunto", "Localização" e "Descrição" para usar esta função.', true);
+                return;
+            }
+    
+            geminiLoader.style.display = 'flex';
+            geminiOutputContainer.style.display = 'none';
+            generateBtn.disabled = true;
+    
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+    
+            const systemPrompt = `Você é um assistente cívico para a cidade de Teresina, Piauí. Sua tarefa é converter a denúncia informal de um cidadão em um ofício formal e respeitoso, pronto para ser enviado à prefeitura ou ao órgão público responsável. O texto deve ser objetivo, claro e profissional. Não invente informações. Utilize as seguintes informações fornecidas pelo cidadão:`;
+            const userQuery = `Assunto: ${assunto}\nLocalização: ${localizacao}\nDescrição do Cidadão: ${descricao}\n\nGere o texto do ofício abaixo. Comece com um cabeçalho apropriado (Ex: "À Secretaria Municipal de Desenvolvimento Urbano e Habitação de Teresina") se o assunto permitir inferir o órgão, ou use um genérico (Ex: "À Prefeitura Municipal de Teresina"). Finalize com um fechamento cordial como "Atenciosamente," ou "Agradeço a atenção.".`;
+    
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+    
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+    
+                if (!response.ok) { throw new Error(`API Error: ${response.status} ${response.statusText}`); }
+    
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+    
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    geminiOutput.value = candidate.content.parts[0].text;
+                    geminiOutputContainer.style.display = 'block';
+                } else { throw new Error('Não foi possível gerar o texto. A resposta da IA está vazia.'); }
+    
+            } catch (error) {
+                console.error('Erro ao chamar a API Gemini:', error);
+                showMessage('Ocorreu um erro ao gerar o ofício. Tente novamente mais tarde.', true);
+            } finally {
+                geminiLoader.style.display = 'none';
+                generateBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
+
